@@ -1,52 +1,38 @@
 ---
 title: Salons des résultats
-description: Désactiver la copie des résultats dans les threads ou envoyer dans un salon spécifique.
-sidebar_position: 2
+description: Copie des résultats dans des fils ou un salon dédié, liens contextuels, suppression automatique et jets cachés.
+sidebar_position: 4
 ---
 
-Par défaut, le bot copiera les résultats des dés dans un thread nommé `🎲` depuis le salon dans lequel le jet a été effectué.
+Ces réglages se trouvent dans l'onglet **Jets** du dashboard, sections **Fils et canal de résultats** et **Résultats cachés (MJ)**.
 
-Il est possible de :
-- Désactiver la copie totalement,
-- Copier les résultats dans un salon précis.
+Par défaut, le bot copie (« logue ») les résultats des dés dans un fil nommé `🎲`, créé dans le salon où le jet a été effectué.
 
 :::info
-Si le jet est effectué dans un fil commençant par `🎲`, le résultat ne sera pas copié dans le salon configuré ou un thread automatique.
+Si le jet est effectué dans un fil commençant par `🎲`, le résultat n'est pas copié ailleurs.
 :::
 
-## Configurer l’envoi des résultats
+## Fils et canal de résultats
 
-:::usage
-**`/admin result_channel [?disable_thread] (#channel)`**
-- `?disable_thread` : Ne pas créer de thread, envoyer directement dans le salon indiqué.
-- `#channel` : Salon cible pour les résultats.
+- **Désactiver les fils de résultats** : aucune copie n'est faite. Les options ci-dessous disparaissent, et la suppression automatique est désactivée.
+- **Channel de résultats** : les résultats sont copiés dans ce salon au lieu d'un fil automatique.
+- **Conserver la commande** : en [notation directe](../usage/message.md), votre message est normalement remplacé par le résultat. Avec cette option, il est conservé et le bot y répond.
+- **Ajouter un lien de contexte dans les logs** : ajoute à la copie un lien vers le message qui précède le jet (ou vers le jet lui-même s'il n'est pas supprimé), pour retrouver la scène.
+- **Lier les résultats aux logs** : ajoute au résultat un lien vers sa copie.
+- **Suppression automatique** : délai (en secondes, de 0 à 3600, 180 par défaut) avant la suppression du résultat dans le salon d'origine. `0` le garde indéfiniment ; la copie, elle, est toujours conservée.
+
+![Lien vers le contexte](/assets/rolls/config/context.png)
+
+:::warning
+Si le message de contexte est supprimé, le lien ne fonctionne plus.
 :::
 
-- Si `disable_thread` est activé, les résultats sont envoyés dans le salon sans création de thread (et l’auto-suppression est désactivée).
-- Si un salon est mentionné, les résultats seront envoyés dans un thread de ce salon (sauf si `disable_thread` est activé).
-- Sans argument, le comportement correspond à `/admin result_channel true`.
+## Jets cachés
 
-:::example
-- **Envoyer dans un salon spécifique** : `/admin result_channel #channel`
-- **Désactiver la création automatique/le salon résultat** : `/admin result_channel true`
-- **Utiliser la création de thread automatique** : `/admin result_channel false`
-:::
+La section **Résultats cachés (MJ)** active l'option `caché` des commandes `/roll` et `/mj`, qui permet de cacher un résultat aux autres joueurs.
 
-Si la copie est totalement désactivée, la [suppression automatique](./display.md#délais-avant-suppression) des résultats le sera aussi.
-
-## Jets invisibles
-
-:::usage
-**`/admin jet_invisible [?basculer] (#channel)`**
-- `?basculer` : Active/désactive l’option.
-- `#channel` : (optionnel) Salon où sauvegarder les jets cachés.
-:::
-
-Active l’option `caché` pour les commandes `/gm` et `/roll`, et permet de cacher le résultat aux autres joueurs.
-
-- Si un salon est mentionné, il servira pour la sauvegarde du jet invisible.
-- Sinon, aucune sauvegarde ne sera faite.
-
-Dans tous les cas, le message sera envoyé en [**éphémère**](https://support.discord.com/hc/fr/articles/1500000580222-Ephemeral-Messages-FAQ) : seule la personne ayant lancé le dé verra le résultat.
+Une fois l'option **Activer** cochée, le résultat d'un jet caché est toujours envoyé en [message éphémère](https://support.discord.com/hc/fr/articles/1500000580222-Ephemeral-Messages-FAQ) : seul le lanceur le voit. Deux choix sont ensuite possibles :
+- **Envoyer en MP** (coché) : le résultat reste uniquement éphémère, aucune copie n'est conservée.
+- **Channel de réception** (option décochée) : une copie du résultat est envoyée dans ce salon, par exemple un salon réservé aux MJ.
 
 <small>Pour plus d’informations sur la syntaxe des champs : [consultez la page dédiée](../introduction/format.mdx).</small>

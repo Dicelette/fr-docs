@@ -27,14 +27,14 @@ Le bot fonctionne également dans les forums, mais avec quelques différences :
 - Dans ce cas, il s'agit donc d'un message qui sera créé à la place d'un fil.
 :::
 
-Il est aussi possible, via la commande [`/result_channel`](../config/threads.md) de configurer ce comportement, en fixant un salon ou en désactivant la création automatique de fils.
+Il est aussi possible, depuis l'onglet **Jets** du [dashboard](../config/threads.md), de configurer ce comportement, en fixant un salon ou en désactivant la création automatique de fils.
 
 # Canaux
 
 Le bot enverra **aussi** le résultat dans le channel dans lequel la commande a été initialement envoyée. Ce message :
 
-- Sera supprimé après 3 minutes (configurable avec `/admin supprimer_après`).
-- Contiendra un lien vers le message dans le log.
+- Sera supprimé après 3 minutes (configurable sur le [dashboard](../config/threads.md#fils-et-canal-de-résultats)).
+- Peut contenir un lien vers le message dans le log.
 
 # Utilisation
 

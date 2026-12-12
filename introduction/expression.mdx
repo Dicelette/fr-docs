@@ -6,8 +6,12 @@ sidebar_position: 5
 import { CL} from "@site/src/components/utils.tsx";
 
 
-Le bot utilise la bibliothèque de [dice roller](https://dice-roller.github.io/documentation/) pour les jets de dés, et supporte la syntaxe de ce dernier.
+Le bot utilise la bibliothèque [RPG Dice Roller](https://dice-roller.github.io/documentation/) (v6) pour les jets de dés, et supporte sa syntaxe.
 Il existe cependant quelques différences, car Dicelette veut être plus flexible et indiquer les résultats des jets de dés de manière plus lisible.
+
+:::info
+Les modificateurs de la v6 (ensembles identiques `#`, relances limitées, `map`…) et l'utilisation des statistiques `$stat` sont détaillés dans [Modificateurs et statistiques](./notation.mdx).
+:::
 
 ## Différence avec Dice Roller
 ### Syntaxe étendue pour les commentaires
@@ -37,7 +41,7 @@ Dans ces cas particuliers, le bot n'affichera pas le texte de succès, échec, o
 :::tldr
 - Si vous souhaitez compter le nombre de dés qui passe une comparaison, il faut mettre le dé et le comparateur entre accolades `{}`.
 - Si vous souhaitez utiliser les targets failures, il faut conserver la syntaxe de Dice Roller.
-- Il est possible de configurer par défaut ce comportement via la [configuration](../config/display.md#désactiver-la-comparaison). 
+- Il est possible de configurer par défaut ce comportement via la [configuration](../config/dice_behaviour.md#désactiver-la-comparaison). 
 :::
 
 #### Comparaison d'opposition
@@ -60,7 +64,7 @@ Cette expression peut être placée n'importe où dans le jet de dés, sauf apr�
 
 Où :
 - `signe` est le signe de comparaison (`>`, `<`, `=`, etc.).
-- `valeur` est une valeur, un dé, une expression mathématique, ou une statistique (à l'instar des [critiques personnalisés](./../sheet/model/critics.md#critiques-personnalisées)).
+- `valeur` est une valeur, un dé, une expression mathématique, ou une statistique (à l'instar des [critiques personnalisés](./../sheet/model/critics.md#personnalisées)).
 - `*` (optionnel) permet de comparer uniquement sur le **dé naturel** (le premier jet de dés), et non sur le total.
 
 :::roll[ **Échec critique** — `1d20>=20{cf:>10}` ⟶ `[20]` = ` 20 > 10 ` ]

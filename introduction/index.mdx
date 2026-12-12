@@ -109,10 +109,11 @@ Par exemple, `/roll (dice) (?caché)` désigne une commande dont les deux champs
 |----------------------------------------------------------------|------------------------------------------------------------------|
 | Être guidé pas à pas                                           | [Guide pas à pas](./tutorial.mdx)                                |
 | Comprendre où arrivent les résultats (fils, forums, réactions) | [Comportement par défaut](./behavior.md)                         |
-| Maîtriser les symboles et les notations de dés                 | [Syntaxe](./format.mdx) et [Notations des dés](./expression.mdx) |
+| Maîtriser les symboles et les notations de dés                 | [Syntaxe](./format.mdx), [Notations des dés](./expression.mdx) et [Modificateurs v6](./notation.mdx) |
+| Tester un jet ou un affichage sans Discord                     | [Bac à sable](./playground.md)                                   |
 | Connaître toutes les commandes                                 | [Commandes](../usage/index.md)                                   |
 | Créer un modèle et des fiches de personnage                    | [Fiche de personnage](../sheet/model/index.md)                   |
-| Adapter le bot à votre serveur                                 | [Configuration](../config/index.md)                              |
+| Adapter le bot à votre serveur                                 | [Dashboard](../config/index.md)                                  |
 | Une réponse rapide ou une définition                           | [FAQ](./faq.md) et [Glossaire](./glossary.md)                    |
 | Savoir comment sont stockées vos données                       | [Fonctionnement technique](../dev/technique.md)                  |
 
@@ -134,12 +135,13 @@ Par exemple, `/roll (dice) (?caché)` désigne une commande dont les deux champs
 
 ### 🔧 Configuration flexible du serveur
 
-- **Paramètres personnalisables** : Adaptez le bot à vos besoins avec de nombreuses [options de configuration](../config/index.md).
+- **[Dashboard](../config/index.md)** : Toute la configuration du bot se fait depuis une interface web, avec aperçu en direct.
 - **[Auto-rôles](../config/auto_role.md)** : Attribution automatique de rôles pour une gestion simplifiée des permissions.
 - **[Journalisation](../config/logs.md)** : Suivi des modifications et gestion des erreurs
-- **[Auto-enregistrement](../config/self_registration.md)** : Permettez aux joueurs d'enregistrer leurs propres personnages
+- **[Auto-inscription](../config/self_registration.md)** : Permettez aux joueurs d'enregistrer leurs propres personnages
 - **[Suppression des messages HRP](../config/strip_ooc.md)** : Nettoyage automatique des messages hors roleplay
-- **[Options d'affichage](../config/display.md)** : Personnalisez l'affichage des résultats (timestamps, délais de suppression, lien d'ancrage...)
+- **[Affichage des jets](../config/display.md)** : Personnalisez le message des résultats (options simples ou modèle `{{variable}}`, mots du verdict, symboles des dés…)
+- **[Karma](../config/karma.md)** : Classement et statistiques de chance des joueurs
 - **Support multilingue** : Interface disponible en français et anglais
 
 ### 🎭 Fonctionnalités pour maîtres de jeu[^1]

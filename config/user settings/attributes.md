@@ -20,7 +20,7 @@ Si une fiche a des statistiques, les attributs s’y ajoutent, **mais** les stat
 Les attributs ne permettent pas d'activer et d'utiliser les commandes `/dbroll`, `/macro`, `/calc` ou encore `/display` sans modèle configuré.
 :::
 
-# Usage
+## Usage
 
 Contrairement aux [snippets](snippets.md), les attributs ne sont pas utilisables directement. Ils fonctionnent comme des raccourcis (au même titre que les statistiques) sous forme de clés. Concrètement, cela permet d’utiliser le **nom** d’un attribut dans un jet de dés, préfixé par le symbole `$`.
 
@@ -53,75 +53,23 @@ Les attributs sont stockés globalement au niveau du serveur et sont donc partag
 Pour être utilisé dans un snippet ou une macro, un attribut doit d’abord être enregistré.
 :::
 
-# Création d'un attribut
+## Gérer ses attributs
 
-:::usage
-**`/settings attribut créer [nom] [valeur]`**
-- `nom` : Nom de l'attribut
-- `valeur` : Nombre à enregistrer
+Les attributs se gèrent dans la section **Attributs** de l'onglet **Personnel** du [dashboard](../index.md), sous **Attributs personnels** :
+- **Ajouter** : saisissez un **Nom** et une **Valeur**, puis cliquez sur **+**. Si l'attribut existe déjà, sa valeur est mise à jour. La valeur peut être un nombre ou une formule combinant d'autres attributs : le résultat calculé est affiché à côté (`= 22`).
+- **Modifier** ou **Supprimer** : directement dans la liste.
+- **Export** : télécharge vos attributs au format JSON.
+- **Import** : importe un fichier JSON. Les données sont **fusionnées** : un attribut de même nom est remplacé par celui du fichier. Seuls les attributs valides sont importés.
+
+:::warning
+Le nom d'un attribut ne doit pas contenir de tiret (`-`).
 :::
 
-Comme pour les snippets, si l’attribut existe déjà, sa valeur sera simplement mise à jour.
+N'oubliez pas de **Sauvegarder** une fois vos modifications terminées.
 
-![](../../assets/attributes/create.png)
+## Remplacer les valeurs inconnues
 
-# Suppression
-
-:::usage
-**`/settings attributs supprimer [*nom]`**
-- `*nom` : Nom du snippet à supprimer
-:::
-
-Permet de supprimer un attribut existant depuis la liste des attributs.
-![](../../assets/attributes/delete.png)
-
-# Lister les attributs
-
-:::usage
-**`/settings attributs lister`**
-:::
-
-Affiche la liste des attributs existants pour l’utilisateur.
-
-![](../../assets/attributes/list.png)
-
-# Exporter les attributs
-
-:::usage
-**`/settings attributs export`**
-:::
-
-Permet d’exporter l’ensemble des attributs de l’utilisateur au format JSON, afin de les sauvegarder ou de les partager.
-
-![](../../assets/attributes/export.png)
-
-# Importer des attributs
-
-Importe des attributs à partir d’un fichier JSON. Cela permet de transférer ou partager facilement des données entre différents serveurs ou comptes.
-
-:::usage
-**`/settings attributs import [fichier] (?écraser)`**
-- `fichier` : Données JSON des attributs à importer
-- `?écraser` : Permet d'écraser les données plutôt que de les fusionner avec les anciennes.
-:::
-
-Par défaut, les données sont fusionnées. Si deux attributs portent le même nom, l’attribut importé remplacera l’existant.
-
-Lors de l’import, les attributs sont validés et seuls ceux conformes seront ajoutés.
-
-![](../../assets/attributes/import_1.png)
-![](../../assets/attributes/import_2.png)
-
-# Remplacer les valeurs inconnues
-
-Permet de remplacer les attributs inconnus d’un jet de dés par une valeur par défaut. 
-
-:::usage
-**`/settings attributs replacer_inconnu (valeur)`**
-- `valeur` : Valeur à utiliser pour remplacer les attributs inconnus
-:::
-
-Pour désactiver le remplacement automatique, il suffit de relancer la commande en omettant la valeur.
+Le champ **Remplacer les valeurs inconnues** remplace les attributs inconnus d'un jet de dés par une valeur par défaut. Videz le champ pour désactiver le remplacement.
 
 Il est possible d'utiliser des dés ou d'autres attributs, tant qu'ils sont reconnus lors des futurs jets.
 
@@ -129,9 +77,8 @@ Il est possible d'utiliser des dés ou d'autres attributs, tant qu'ils sont reco
 Il n'y a pas de vérification de valeur lors de l'enregistrement.
 :::
 
-:::warning[Cette option ne fonctionne pas avec:]
+:::warning[Cette option ne fonctionne pas avec :]
 - `/dbroll` : lorsque le jet est lié à une **fiche de personnage** (notamment dans les **expressions**).
 - `/macro` : lorsque la macro est liée à une statistique.
 - `/calc`
 :::
-

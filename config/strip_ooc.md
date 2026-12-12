@@ -1,90 +1,37 @@
 ---
 title: Suppression des messages HRP
 description: Configuration de la suppression automatique des messages HRP dans des salons spécifiques.
-sidebar_position: 5
+sidebar_position: 10
 ---
 
-La commande `/admin supprimer_hrp` permet de configurer la suppression automatique des messages hors roleplay (HRP) dans des salons spécifiques.
+La section **Suppression des messages HRP** de l'onglet **Serveur** du dashboard configure la suppression automatique des messages hors roleplay (HRP) dans des salons choisis.
 
 :::info
-Cette fonctionnalité est particulièrement utile pour maintenir l'immersion dans les salons de roleplay en supprimant automatiquement les messages HRP après un délai défini.
+Cette fonctionnalité aide à garder l'immersion dans les salons de roleplay en supprimant les messages HRP après un délai.
 :::
 
-## Configuration de base
+## Configuration
 
-:::usage
-**`/admin supprimer_hrp (préfix) (suffixe) (regex) (timer) (#channel) (?thread_mode)`**
-- `préfix` : Préfixe des messages HRP à supprimer
-- `suffixe` : Suffixe des messages HRP à supprimer
-- `regex` : Expression régulière pour les messages HRP à supprimer
-- `timer` : Durée en secondes après laquelle les messages HRP seront supprimés
-- `channel` : Salon où les messages HRP seront transférés avant suppression
-- `thread_mode` : Si `true`, les messages seront transférés dans un thread
-:::
-
-### Paramètres de détection
-
-Vous pouvez utiliser trois méthodes pour identifier les messages HRP :
-
-1. **Préfixe et suffixe** : Messages encadrés par des caractères spécifiques
-2. **Expression régulière** : Pour des patterns plus complexes (utilisateurs avancés)
+- **Activer** : active la suppression.
+- **Préfixe** et **Suffixe** : caractères qui encadrent un message HRP. Par exemple `((` et `))` pour `((message hrp))`. La regex générée est affichée sous les champs.
+- **Mode avancé (regex directe)** : remplace le préfixe et le suffixe par une **Regex de détection HRP** écrite à la main (par exemple `^\(\(.*\)\)$`). Elle doit commencer par `^` et finir par `$`.
+- **Délai avant suppression** : durée, en secondes, avant la suppression du message.
+- **Channels/catégories surveillés** : salons, catégories, forums ou fils où la suppression est active (au moins un, 25 au maximum).
+- **Channel de renvoi HRP** (optionnel) : salon où les messages sont copiés avant leur suppression. Sans salon, ils sont simplement supprimés.
+- **Mode fil** : les messages sont copiés dans un fil créé dans le salon d'origine (comme les [fils de résultats](./threads.md)), au lieu du salon de renvoi.
 
 :::warning
-Les expressions régulières peuvent être complexes et entraîner des suppressions non souhaitées. Préférez les champs `préfix` et `suffixe` si vous n'êtes pas familier avec les regex.
+Les expressions régulières peuvent entraîner des suppressions non souhaitées. Préférez le préfixe et le suffixe si vous n'êtes pas à l'aise avec les regex.
 :::
 
-### Options de transfert
-
-- **Sans salon spécifié** : Les messages seront supprimés directement
-- **Avec salon (`#channel`)** : Les messages seront transférés dans le salon avant suppression
-- **Mode thread (`thread_mode: true`)** : Les messages seront transférés dans un thread (similaire aux [threads de résultats](./threads.md))
-
-## Exemples d'utilisation
+## Exemples
 
 :::example
-**Suppression avec préfixe/suffixe :**
-```
-/admin supprimer_hrp prefix:- suffix:- timer:180 channel:#hrp
-```
-Supprime les messages HRP encadrés par `-` (ex : `-message hrp-`) et les transfère dans `#hrp` après 3 minutes.
-
-**Suppression avec regex :**
-```
-/admin supprimer_hrp regex:\(hrp::(.*)\) timer:60
-```
-Supprime les messages du type `(hrp:: message)` après une minute.
-
-**Suppression directe :**
-```
-/admin supprimer_hrp prefix:((( suffix:))) timer:120
-```
-Supprime les messages encadrés par `(((` et `)))` après 2 minutes sans sauvegarde.
+- **Préfixe** `(((`, **suffixe** `)))`, délai `120` : supprime les messages encadrés par `(((` et `)))` après 2 minutes, sans copie.
+- **Préfixe** `-`, **suffixe** `-`, délai `180`, renvoi vers `#hrp` : copie `-message hrp-` dans `#hrp` puis le supprime après 3 minutes.
+- **Regex** `^\(hrp::(.*)\)$`, délai `60` : supprime les messages du type `(hrp:: message)` après une minute.
 :::
 
-## Sélection des salons
+Pour désactiver la fonctionnalité, décochez **Activer** et sauvegardez.
 
-Lors de l'utilisation de la commande, une interface de sélection apparaîtra pour choisir les salons, catégories, forum, voire thread où la suppression des messages HRP sera active.
-
-:::tip Limites
-- **Minimum** : 1 salon doit être sélectionné pour activer la fonctionnalité
-- **Maximum** : 25 salons/threads/catégories peuvent être sélectionnés
-:::
-
-## Désactivation
-
-Pour désactiver la suppression des messages HRP :
-
-:::usage
-**`/admin supprimer_hrp`** (sans paramètres)  
-**`/admin supprimer_hrp timer:0`**
-:::
-
-Les deux méthodes permettent de désactiver complètement la fonctionnalité.
-
-## Intégration avec d'autres fonctionnalités
-
-Cette fonctionnalité peut être utilisée conjointement avec :
-- [Salons des résultats](./threads.md) pour organiser les messages des jets de dé
-- [Affichage des résultats](./display.md) pour la gestion des délais de suppression des jets de dés
-
-<small>Pour plus d'informations sur la syntaxe des champs : [consultez la page dédiée](../introduction/format.mdx).</small>
+Cette fonctionnalité peut être combinée avec les [salons des résultats](./threads.md) et la [suppression automatique des résultats](./threads.md#fils-et-canal-de-résultats).

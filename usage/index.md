@@ -10,7 +10,7 @@ aliases:
 :::usage
 **`/roll (dice) (?caché)`**
 - `dice` : Expression à lancer (ex : `1d20+3`, ou voir [Notations des dés](./../introduction/expression.mdx))
-- `?caché` : Option pour rendre le jet invisible (voir [Jets invisibles](../config/threads.md#jets-invisibles))
+- `?caché` : Option pour rendre le jet invisible (voir [Jets invisibles](../config/threads.md#jets-cachés))
 :::
 
 Pour comprendre toutes les notations de dés utilisables avec le bot (notation directe, indirecte, semi-directe), consultez la page [Notations des dés](./message.md).
@@ -32,6 +32,8 @@ Le bot créera alors un nouveau fil de discussion, préfixé par `🎲`, où il 
 ## Karma
 
 Le bot va automatiquement compter les jets réussis et ratés dans le serveur par utilisateur. <mark>Cela ne fonctionne que pour les dés lancés avec le bot avec une comparaison</mark>, avec l'indication `Échec` ou `Réussite` dans le message. Les critiques sont aussi comptés.
+
+Le karma se consulte aussi, avec plus de détails, sur le [dashboard](../config/karma.md).
 
 Cette commande permet d'obtenir :
 - Un leaderboard des joueurs les plus (ou moins !) chanceux du serveur,
@@ -55,7 +57,7 @@ Affiche les statistiques globales du serveur.
 :::
 
 :::usage
-**`/karma reset (@user) (everyone)`**
+**`/karma réinitialisation (@user) (everyone)`**
 Permet de réinitialiser le classement.
 
 Les options sont réservées aux administrateurs du serveur.
@@ -64,7 +66,7 @@ Les options sont réservées aux administrateurs du serveur.
 :::
 
 :::warning
-De manière évidente, le karma ne fonctionne que pour les dés lancés avec le bot, et ne fonctionne pas avec les critiques personnalisés qui ne correspondent pas aux textes standards `Échec`, `Réussite`, etc.
+Le karma ne fonctionne que pour les dés lancés avec le bot. Les critiques personnalisés ne sont pas comptés comme des critiques, mais les [mots de verdict personnalisés](../config/display.md#verdict) sont reconnus.
 :::
 
 ## Choisir
@@ -89,7 +91,7 @@ Pose une question à la [boule magique](https://fr.wikipedia.org/wiki/Magic_8-Ba
 
 Il existe plusieurs commandes d'aide, en fonction de ce dont vous avez besoin :
 - `/commandes info` : Affiche les infos générales sur le bot, notamment comment lancer un dé ou créer une scène.
-- `/commandes admin` : Affiche les commandes d'administration, comme pour [logs](../config/logs.md) ou [result_channel](../config/threads.md#configurer-lenvoi-des-résultats).
+- `/commandes admin` : Rappelle que la configuration se fait sur le [dashboard](../config/index.md) et liste les commandes d'administration restantes.
 - `/commandes enregister` : Affiche l'aide spécifique pour enregistrer un modèle de serveur et les fiches de personnages et vous dirige vers [la documentation](../sheet/model/index.md).
 - `/commandes bug` : Affiche un lien pour créer un rapport de bug.
 - `/commandes suggestion` : Affiche un lien pour faire une suggestion.

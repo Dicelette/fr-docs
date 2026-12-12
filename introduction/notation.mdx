@@ -1,0 +1,103 @@
+---
+title: Modificateurs et statistiques (v6)
+sidebar_position: 6
+---
+
+La v6 de Dicelette utilise la version 6 de la bibliothèque [RPG Dice Roller](https://dice-roller.github.io/documentation/) (`6.0.0-beta.18`). Cette page résume les modificateurs disponibles, leur cohabitation avec la [notation propre à Dicelette](./expression.mdx), et l'utilisation des statistiques dans les jets.
+
+:::tip
+Toutes ces notations peuvent être testées dans le [bac à sable](./playground.md).
+:::
+
+## Modificateurs de la bibliothèque
+
+Les modificateurs se collent au dé, sans espace. Le résultat affiche un [symbole](../config/display.md#symboles-des-dés) à côté de chaque dé concerné.
+
+| Modificateur | Notation | Exemple | Effet |
+|---|---|---|---|
+| Garder | `k`, `kh`, `kl` | `4d6kh3` | Garde les 3 meilleurs dés (les autres sont barrés). |
+| Écarter | `d`, `dh`, `dl` | `4d10dl2` | Écarte les 2 plus bas. |
+| Minimum / maximum | `min`, `max` | `4d6min3` | Un dé ne peut pas faire moins de 3 (ou plus avec `max`). |
+| Explosion | `!` | `2d6!` | Relance et ajoute un dé à chaque maximum. |
+| Explosion cumulée | `!!` | `2d6!!` | Les relances s'additionnent dans un seul dé. |
+| Explosion pénétrante | `!p` | `2d6!p` | Chaque relance perd 1. |
+| Explosion par lot | `!m` | `2d6!m` | Relance quand plusieurs dés ont la même valeur. |
+| Relance | `r`, `ro` | `2d6r<3` | Relance les dés sous 3 (`ro` : une seule fois). |
+| Unique | `u`, `uo` | `3d10u` | Relance les doublons (`uo` : une seule fois). |
+| Succès / échec critique | `cs`, `cf` | `1d20cs>=19` | Marque les dés critiques (sans changer le verdict, voir ci-dessous). |
+| Cible (succès / échec) | `>`, `<`, `f` | `{5d10>=8}`, `4d6>4f<3` | Compte les dés qui passent la cible. |
+| Tri | `s`, `sa`, `sd` | `4d6sd` | Trie les dés. |
+| Transformation | `map(…)` | `4d6map($$value*2)` | Applique une formule à chaque dé (`$$value`, `$$index`). |
+
+### Points de comparaison, limites et quantités
+
+La plupart des modificateurs acceptent un **point de comparaison**, une **limite** et une **quantité** :
+
+- `2d6!>4` : explose sur 5 et 6, au lieu du maximum.
+- `d6!1:2` : explose une seule fois (`1`) avec un maximum de 2 relances (`:2`).
+- `2d6!2:2>=5` : limite et point de comparaison combinés.
+- `6d6r2:3>=4` : relance les dés à 4 ou plus, au plus 2 fois par dé et 3 fois au total.
+- `4d6u2>=3` : unique, limité.
+
+### Ensembles identiques (`#`)
+
+Un `#` collé à un modificateur cherche des **ensembles de dés de même valeur** (paires, brelans…). Le nombre qui suit fixe la taille de l'ensemble ; sans nombre, tous les dés identiques forment un ensemble.
+
+| Exemple | Effet |
+|---|---|
+| `6d10>=6#2` | Compte les paires de dés à 6 ou plus. |
+| `4d10cs#2` | Marque comme critiques les paires de dés. |
+| `4d6!#2` | Explose les paires. |
+| `6d6!>=4#` | Explose les ensembles de dés à 4 ou plus. |
+| `6d6r#2` | Relance les paires. |
+| `6d6ro>=1#` | Relance une fois tous les doublons. |
+| `4d10>=6=10:2#2` | Cible 6 ou plus ; une paire de 10 compte double. |
+
+:::warning
+Le `#` d'un ensemble doit être collé au dé. Précédé d'un espace, `#` reste un [commentaire global](./expression.mdx#jets-uniques-partagés-réutilisation-de-résultats), et `3#1d20` en début de jet reste un [lancer en masse](./expression.mdx#lancers-en-masse-bulk-rolls).
+:::
+
+### Quantités calculées, groupes et maths
+
+- `(d4)d10` : le nombre de dés est lui-même tiré. `3d(d6)` : le nombre de faces aussi.
+- `{1d6, 1d8}k1` : groupe de jets, garde le meilleur.
+- `floor()`, `ceil()`, `round()`, `abs()`, `min()`, `max()`, `%`, `^`… : voir la [documentation des maths](https://dice-roller.github.io/documentation/guide/notation/maths.html).
+
+## Comparaison Dicelette ou point de comparaison ?
+
+Un signe (`>`, `>=`, `=`…) peut être une **comparaison Dicelette** (le total est comparé et le bot affiche un verdict) ou un **point de comparaison** de la bibliothèque. Les règles :
+
+- Un signe collé à un modificateur (`cs`, `cf`, `r`, `ro`, `u`, `uo`, `!`, `!!`, `!p`, `f`, avec leurs limites) appartient à la bibliothèque : `1d20cs>=19`, `2d6!>4`, `6d6r2:3>=4`.
+- Une cible suivie d'un modificateur de groupe appartient à la bibliothèque : `4d6>4kh2`, `6d10>=6#2`.
+- Un signe seul est une comparaison Dicelette : `2d6=6`, `4d3>1`, `1d20+3>=15`. Un signe après un ensemble aussi : `6d6!>=4#>=4` explose les ensembles puis compare le total à 4.
+- Une valeur à droite contenant un dé est lancée : `4d6>4d2` compare le total de `4d6` à celui de `4d2`.
+- Entre accolades, on compte les dés au lieu de comparer le total : `{3d12>20}`. Voir [Les comparateurs](./expression.mdx#les-comparateurs).
+
+:::note
+Les critiques de la bibliothèque (`cs`, `cf`) ne font que marquer les dés. Pour que le bot affiche **Succès critique** ou **Échec critique**, utilisez la syntaxe Dicelette [`{cs:…}` / `{cf:…}`](./expression.mdx#succès-et-échecs-critiques) ou les critiques du modèle.
+:::
+
+## Statistiques dans les jets
+
+Les statistiques d'un personnage (ou vos [attributs](../config/user%20settings/attributes.md)) s'utilisent dans n'importe quel jet avec `$nom` : `/roll`, [messages](../usage/message.md), `/dbroll`, `/macro`, `/calc`, snippets, et leurs équivalents `/mj`.
+
+:::roll[`1d20+$dextérité>=$sagesse` ⟶ **Succès** — `1d20+4` ⟶ `[13]+4` = `[17] ⩾ 12`]
+:::
+
+### Fonctionnement
+
+- **La notation affiche les valeurs**, pas les noms : `1d20+$force` est affiché `1d20+3`. Le nom de la statistique apparaît dans l'en-tête (`{{stat}}` du [modèle d'affichage](../config/display.md#variables)).
+- **Recherche approchée** : il n'est pas nécessaire d'écrire le nom exact. `$sag` trouve `Sagesse`, `$Dextérité` et `$dexterite` trouvent `Dextérité`, et les noms composés s'abrègent mot à mot : `$res_p` trouve `Résistance physique`.
+- **Partout dans le jet** : modificateur (`1d20+$force`), comparaison (`>=$sagesse`), point de comparaison (`1d20cs>=$seuil`, `2d6r<$x`), nombre de dés (`($force)d6`), [jets partagés](./expression.mdx#jets-uniques-partagés-réutilisation-de-résultats) (`1d20;&+$force`), [lancers en masse](./expression.mdx#lancers-en-masse-bulk-rolls) (`3#1d20+$force`) et formules `{{…}}`.
+- **Nombre de dés** : entourez la statistique de parenthèses, `($force)d20`. Sans parenthèses, `$forced20` serait lu comme une statistique « forced20 ».
+- Une statistique inconnue provoque une erreur, sauf si vous avez défini une [valeur de remplacement](../config/user%20settings/attributes.md#remplacer-les-valeurs-inconnues).
+
+### Noms et limites
+
+En interne, chaque nom est converti en une **clé** : minuscules, sans accents, et tout caractère autre qu'une lettre, un chiffre ou `_` remplacé par `_` (`Résistance physique` → `resistance_physique`). Un nom commençant par un chiffre est précédé de `_`.
+
+- Deux statistiques qui donnent la même clé sont refusées dans le modèle : `Force.Brute` et `Force_Brute`, ou `Agilité` et `agilite`.
+- Les valeurs doivent être des **nombres**.
+- `$$value` et `$$index` sont des variables de la bibliothèque (dans `map(…)`), jamais des statistiques.
+- Dans un dé type ou une formule de critique personnalisé, `$` seul reste la valeur de la statistique utilisée (voir [Syntaxe](./format.mdx)).
+- Évitez le tiret `-` dans les noms : `$force-brute` est lu comme « force moins brute ». Écrivez plutôt `$force_brute`.
