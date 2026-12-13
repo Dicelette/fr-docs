@@ -1,20 +1,12 @@
 ---
 title: Auto-rôle
-sidebar_position: 3
+sidebar_position: 8
 ---
 
-:::usage
-**<mark>`/admin auto_role dé`</mark> (@role)**  
-**<mark>`/admin auto_role stats`</mark> (@role)**
-- `@role` : Rôle à attribuer lors de la validation des statistiques/ ajout d'un dé.
-:::
+La section **Rôles automatiques** de l'onglet **Modèle** du dashboard permet d'attribuer automatiquement un rôle lors de certaines actions :
+- **Statistique** : rôle donné lorsque les statistiques d'une fiche sont validées.
+- **Macro** : rôle donné lorsqu'un dé (macro) est ajouté à une fiche.
 
-Permet d'ajouter automatiquement des rôles lors de certaines actions :
-- Ajout d'un dé (<mark>`/admin auto_role dé`</mark>)
-- Validation de statistiques (<mark>`/admin auto_role stats`</mark>)
+Cela permet notamment de restreindre l'utilisation de <mark>`/macro`</mark> et <mark>`/dbroll`</mark> à certains rôles, depuis les paramètres d'intégration de Discord.
 
-Cela permet notamment de restreindre l'utilisation de <mark>`/macro`</mark> et <mark>`/dbroll`</mark> à certains rôles.
-
-Si le rôle n'est pas fourni, l'auto-rôle sera désactivé.
-
-<small>Pour plus d'informations sur la syntaxe des champs : [consultez la page dédiée](../introduction/format.mdx).</small>
+Laissez le champ vide pour désactiver le rôle automatique correspondant.

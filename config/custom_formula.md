@@ -5,12 +5,12 @@ sidebar_position: 7
 
 Cette commande permet de créer une formule personnalisée [Mathjs](https://mathjs.org/), qui sert de "modèle". Ce modèle va automatiquement remplacer les valeurs entre crochet `[]`.
 
-Les formules personnalisées peuvent être créé de deux manières :
-- Soit par un utilisateur pour chaque serveur, via la commande `/settings formule_personnalisée`
-- Soit par un administrateur pour le serveur, via la commande `/admin formule_personnalisée`
+Les formules personnalisées se configurent sur le [dashboard](./index.md), à deux niveaux :
+- Par un administrateur, pour tout le serveur : onglet **Jets**, section **Comportement des dés**.
+- Par chaque joueur, pour lui-même : onglet **Personnel** d'un serveur, ou page [Mon compte](./user%20settings/account.md) pour une valeur par défaut partout.
 
 :::info
-Si une formule personnalisée est créée par un administrateur pour le serveur, elle sera prioritaire sur celle créée par un utilisateur.
+La formule du serveur est prioritaire sur celle du joueur.
 :::
 
 ## Syntaxe
@@ -35,27 +35,4 @@ Les dés peuvent être utilisés à la fois dans la formule personnalisée que d
 
 ## Configuration
 
-:::usage
-**`/settings formule_personnalisée configurer (formule)`**
-- `formule` : La formule personnalisée à utiliser. Elle doit être une formule valide Mathjs, avec le symbole `$` pour représenter la valeur entre crochet `[]`.
-:::
-
-Si l'option `formule` est laissée vide, la formule personnalisée sera supprimée pour l'utilisateur ou le serveur.
-
-Lors de la configuration, les formules sont vérifiées contre les règles de Mathjs. Si la formule n'est pas valide, un message d'erreur sera affiché.
-
-:::tip
-La commande administrative `/admin formule_personnalisée` fonctionne de la même manière.
-:::
-
-## Affichage
-
-:::usage
-**`/settings formule_personnalisée afficher`**
-:::
-
-Permet d'afficher la formule personnalisée actuellement configurée pour l'utilisateur ou le serveur. Si aucune formule n'est configurée, un message d'erreur sera affiché.
-
-:::tip
-Son alter-égo administratif `/admin formule_personnalisée afficher` fonctionne de la même manière.
-:::
+Saisissez la formule dans le champ **Formule personnalisée**, puis sauvegardez. Le champ est vérifié pendant la saisie : une formule invalide pour Mathjs est signalée et ne peut pas être enregistrée. Videz le champ pour supprimer la formule.

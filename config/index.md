@@ -1,31 +1,16 @@
 ---
-title: Configuration générale
+title: Le dashboard
 sidebar_position: 1
 ---
-Toutes les commandes d'administration sont restreintes par défaut aux membres ayant la permission <mark>Gérer les rôles</mark>.
 
-La commande `/admin afficher` permet de voir la configuration actuelle du serveur.
+Depuis la v6, **toute la configuration du bot se fait sur le [Dashboard](https://dashboard.dicelette.app/)**. Les anciennes commandes de paramétrage (`/admin …`, `/settings …`, `/modèle …` et `/csv`) ont été retirées : il ne reste que deux sous-commandes à `/admin`.
 
-:::usage
-- **`/admin afficher général`** : Affiche la configuration générale du serveur.
-- **`/admin afficher modèle`** : Affiche la configuration du modèle (liens, noms des statistiques et celles exclues, noms de dés globaux), si elle existe.
-:::
-
-> [!info]
-> Vous pouvez configurer le bot directement à l'aide du [Dashboard](https://dashboard.dicelette.com/).
-
-## Changer la langue
+## Commandes restantes
 
 :::usage
-**`/admin changer_langue [langue]`**
-- `[langue]` : `fr` ou `en` (français ou anglais)
+**`/admin dashboard`**
 :::
-
-Permet de modifier la langue du bot pour tout le serveur, prioritaire sur la langue du client.
-
-Pour le moment, seules les langues française et anglaise sont disponibles.
-
-## Éditer le bot
+Donne le lien direct vers la page du serveur sur le dashboard.
 
 :::usage
 **`/admin éditer_moi (pseudo) (bio) (avatar) (bannière)`**
@@ -35,34 +20,59 @@ Pour le moment, seules les langues française et anglaise sont disponibles.
 - `(bannière)` : Nouvelle image de bannière du bot, sous forme de fichier.
 :::
 
-Permet de configurer un profil personnalisé sur le serveur pour le bot.
+Permet de configurer un profil personnalisé du bot sur le serveur. Lorsqu'une valeur n'est pas fournie, le champ correspondant est réinitialisé à sa valeur par défaut.
 
-Lorsqu'une valeur n'est pas fournie, le champ correspondant sera réinitialisé à sa valeur par défaut.
-
-## Pitié
-
-:::usage
-**`/admin pitié (seuil)`**
-- `(seuil)` : Nombre d'échecs consécutifs avant l'activation de la pitié (min : 2).
-:::
-Active la pitié sur les jets de dés : après un certain nombre d'échecs d'affilée, le bot garantit un succès automatique au jet suivant.
-
-Le fonctionnement : plus on se rapproche du seuil, plus la probabilité d'activation augmente dès 75%. Une fois le seuil atteint (100%), la pitié se déclenche automatiquement.[^1]
+Ces deux commandes sont réservées par défaut aux membres ayant la permission <mark>Gérer les rôles</mark>.
 
 :::tip
-La "pitié" est en réalité une relance du dé (jusqu'à 100 fois maximum) jusqu'à obtenir un succès. Elle s'applique uniquement aux jets contenant une comparaison (`XdY+Z>A`).
+Les commandes `/import`, `/export` et `/supprimer_char` existent toujours : voir [Import et export de données](../sheet/import_export.md) et [Suppression](../sheet/edits/deletion.md).
 :::
+
+## Se connecter
+
+1. Rendez-vous sur [dashboard.dicelette.app](https://dashboard.dicelette.app/) et cliquez sur **Se connecter avec Discord**.
+2. La page **Vos serveurs** liste les serveurs où Dicelette est présent. Vous pouvez en mettre en favoris, rechercher un serveur, ou ajouter le bot sur un serveur dont vous êtes administrateur.
+3. Cliquez sur un serveur pour ouvrir sa configuration.
+
+:::info
+La liste des serveurs est mise en cache 15 minutes. Le bouton **Actualiser** force sa mise à jour (après avoir ajouté le bot, par exemple).
+:::
+
+## Navigation
+
+La page d'un serveur est découpée en trois groupes, dans le menu de gauche (ou le menu ☰ sur mobile) :
+
+| Groupe | Onglet | Contenu | Accès |
+|---|---|---|---|
+| Configuration | **Serveur** | Langue, logs, restriction d'accès, suppression HRP | Admin |
+| | **Jets** | Comportement des dés, salons de résultats, [affichage des jets](./display.md), jets cachés, lien vers les résultats | Admin |
+| | **Modèle** | [Modèle de fiche](../sheet/model/ref.md), salons des fiches, rôles automatiques, auto-inscription | Admin (lecture seule pour les joueurs) |
+| | **Personnel** | Vos [paramètres personnels](./user%20settings/index.md) sur ce serveur | Tout le monde |
+| Personnages | **Serveur** | Toutes les fiches du serveur, import/export CSV | Admin |
+| | **Fiches** | Vos propres personnages | Joueurs ayant une fiche |
+| Karma | **Classement** / **Bilan** | Statistiques de chance du serveur et les vôtres ([Karma](./karma.md)) | Tout le monde |
+
+Un joueur sans droit d'administration ne voit que les onglets qui le concernent.
+
+Les modifications ne sont appliquées qu'au clic sur **Sauvegarder**, dans la barre qui apparaît en bas de l'écran dès qu'un champ est modifié. **Réinitialiser** annule les modifications non enregistrées. Tant qu'il reste des modifications non enregistrées, vous ne pouvez pas changer d'onglet.
+
+## Onglet Serveur
+
+![Onglet Serveur](../assets/v6/dashboard-serveur.png)
+
+### Restriction d'accès au dashboard
+
+Par défaut, les membres ayant la permission <mark>Gérer le serveur</mark> peuvent administrer le serveur depuis le dashboard. Le champ **Rôles autorisés** limite cet accès aux membres possédant l'un des rôles choisis.
 
 :::warning
-Pour éviter la triche, le compteur d'échecs successifs est mis en cache pour les comparaisons dites "triviales", avec horodatage pour repérer les échecs consécutifs. Une comparaison triviale est toujours gagnée ou perdue, quel que soit le résultat du dé (ex. : `1d20 > 100` est toujours un échec).
-
-Il est toutefois possible que des comparaisons triviales soient comptabilisées si le message n'est pas détecté dans le délai imparti (une minute). Ce cas reste rare, mais il est recommandé de :
-- Ne pas abuser des comparaisons triviales.
-- Augmenter le seuil de pitié pour limiter les risques de triche.
+Lorsque cette option est active, les membres ayant « Gérer le serveur » perdent l'accès par défaut : pensez à leur donner l'un des rôles sélectionnés. Les administrateurs du serveur ont toujours accès, et sont les seuls à pouvoir modifier ce paramètre.
 :::
 
-Pour supprimer le système de pitié, il suffit de rentrer la commande sans paramètre.
+### Langue & Général
 
-<small>Pour plus d'informations sur la syntaxe des champs : [consultez la page dédiée](../introduction/format.mdx).</small>
+- **Langue** : langue du bot sur tout le serveur, prioritaire sur la langue du client Discord (français ou anglais).
+- **Channel de logs** : voir [Journalisation](./logs.md).
 
-[^1]: Il est possible de retrouver le code de probabilité [ici](https://github.com/Dicelette/discord-dicelette/blob/07e3be0ac67a4c6971f0b553d69d53026428691f/packages/bot/src/commands/admin/configuration/pity.ts#L37-L64).
+### Suppression des messages HRP
+
+Voir [Suppression des messages HRP](./strip_ooc.md).

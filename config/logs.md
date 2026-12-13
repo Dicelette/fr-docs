@@ -1,17 +1,10 @@
 ---
 title: Journalisation des modifications et des erreurs
-sidebar_position: 5
+sidebar_position: 6
 ---
 
-:::usage
-**`/admin logs (#channel)`**
-- `#channel` : Salon pour recevoir les logs.
-:::
+Dans l'onglet **Serveur** du dashboard, le champ **Channel de logs** (section *Langue & Général*) désigne un salon qui recevra :
+- toutes les erreurs du bot sur le serveur ;
+- toute modification apportée à un personnage (fiche, statistiques, dés, import CSV depuis le dashboard…).
 
-Configure un salon pour :
-- Rapporter toutes les erreurs,
-- Enregistrer toute modification apportée à un personnage.
-
-Relancer la commande sans l’argument `#channel` désactive la journalisation.
-
-<small>Pour plus d’informations sur la syntaxe des champs : [consultez la page dédiée](../introduction/format.mdx).</small>
+Choisissez **Aucun** pour désactiver la journalisation.

@@ -3,7 +3,7 @@ title: "Import et export de données"
 sidebar_position: 3
 ---
 
-Les commandes suivantes permettent d'importer et d'exporter des données depuis et vers un fichier CSV.
+Les personnages peuvent être importés et exportés au format CSV, depuis le [dashboard](../config/index.md) (onglet **Personnages › Serveur**) ou avec les commandes `/import` et `/export`.
 
 :::tip Au sujet des dés
 Il est tout à fait possible d'importer des dés spécifiques pour la commande [`/macro`](../usage/model/dice.mdx#macro-macro), mais vous devez remplir les cases de la colonne `dice` sous la forme suivante :
@@ -35,13 +35,25 @@ Et de désactiver la règle de vérification des erreurs "Nombres mis en forme e
 
 ## Import
 
+### Depuis le dashboard
+
+Dans l'onglet **Personnages › Serveur**, le bouton **Importer des personnages** ouvre une fenêtre où vous pouvez choisir un fichier CSV ou coller son contenu. Les colonnes attendues pour votre modèle y sont rappelées (**Format**).
+
+L'option **Supprimer l'ancien message** supprime le message d'un personnage déjà enregistré avant de le réimporter, pour éviter les doublons.
+
+Le nombre de personnages importés et d'échecs est affiché à la fin, et l'import est noté dans le [salon de logs](../config/logs.md).
+
+### Avec la commande
+
 :::usage
 **`/import [csv] (suppression)`**
 - `csv` : Le fichier CSV à importer. Il doit être au format UTF-8-BOM.
 - `suppression` : Dans le cas où un personnage existe déjà, cette option permet de supprimer l'ancien message du personnage avant de l'importer. Si cette option est omise, les données seront écrasées sans supprimer l'ancien message.
 :::
 
-La commande `/import` permet d'importer des données depuis un fichier CSV. Vous pouvez télécharger le modèle en utilisant la commande `/csv` et le remplir avec les personnages et statistiques que vous souhaitez importer.
+:::tip
+Le [formulaire de génération de modèle](./form.mdx) propose un bouton **Télécharger le CSV** qui fournit un fichier vierge avec les bonnes colonnes.
+:::
 
 :::important
 - Les données importées écraseront les données existantes, mais ne supprimerons pas les personnages non présents dans le fichier. 
@@ -62,6 +74,8 @@ Les colonnes suivantes sont facultatives :
 
 
 ## Exporter des données
+
+Dans l'onglet **Personnages › Serveur** du dashboard, le bouton **Exporter les personnages** télécharge tous les personnages du serveur au format CSV. La commande `/export` fait de même :
 
 :::usage
 **`/export (fiche_privée_uniquement)`**

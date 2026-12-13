@@ -1,6 +1,6 @@
 ---
 title: Menu Contextuel
-sidebar_position: 3
+sidebar_position: 5
 ---
 
 :::tip
@@ -11,9 +11,9 @@ Pour ouvrir un menu contextuel, faites un clic droit (ou un appui long sur mobil
 
 Cette commande permet de créer un lien direct vers un résultat de dé lancé avec le bot. Utile pour partager un résultat précis dans un autre canal ou avec un autre utilisateur.
 
-Cette commande peut être personnalisée de deux façons :
-- Par utilisateur, pour chaque serveur, via la commande `/settings créer_lien`
-- Par serveur, par les administrateurs, via la commande `/admin créer_lien`
+Le format du lien se personnalise sur le [dashboard](./index.md), dans la section **Modèle du lien vers les résultats** :
+- Par serveur, par les administrateurs : onglet **Jets**.
+- Par joueur, pour chaque serveur : onglet **Personnel**.
 
 :::important
 Le format du serveur a la priorité sur le format de l'utilisateur.
@@ -21,23 +21,18 @@ Le format du serveur a la priorité sur le format de l'utilisateur.
 
 ## Format
 
-:::usage
-**`/admin créer_lien format [final] (results) (dé) (info) (nom) (dé_original) (personnage) (jointure_résultats)`**
-- `dé` : Le résultat du dé en lui-même, généralement `[RES](SIGN)(COMPARAISON)`, par exemple `[29]>=10`.
-- `info` : Le texte d'information qui est le texte de critiques (dont customisés), d'échec ou de réussite.
-- `nom` : Le nom de la statistique ou de la macro, si une est trouvée.
-- `jointure_résultats` : Le texte à utiliser pour joindre plusieurs résultats ensemble.
-- `results` : Une liste qui contient la combinaison de `dé` et `info`, joint par la variable `jointure_résultats`.
-- `final` : Le format final qui combine les autres variables pour créer le lien.
-- `dé_original` : Le dé original lancé, par exemple `1d100`.
-- `personnage` : Le nom du personnage ayant lancé le dé.
-:::
+La section contient les champs suivants :
+- **Format final** : combine les autres variables pour créer le lien.
+- **Format d'une ligne de résultat** (`results`) : combinaison de `dé`, `info` et `dé original`, jointe par le séparateur.
+- **Séparateur de résultats** : texte utilisé pour joindre plusieurs résultats.
+- **Sous-formats** :
+  - **Dés** : le résultat du dé lui-même, généralement `[RES](SIGNE)(COMPARAISON)`, par exemple `[29]>=10`.
+  - **Info** : le texte d'information (critiques, dont personnalisés, échec ou réussite).
+  - **Nom de la stat** : le nom de la statistique ou de la macro, si elle existe.
+  - **Dés originaux** : le dé lancé, par exemple `1d100`.
+  - **Personnage** : le nom du personnage ayant lancé le dé.
 
-:::warning
-Discord ne permet pas de rajouter des espaces finaux (ou au début) dans les options. Si vous souhaitez ajouter un espace à la fin ou au début d'une des variables, utilisez `\s` pour représenter un espace.
-:::
-
-Lorsque les variables sont laissées vides, les valeurs par défaut sont utilisées.
+Lorsque les champs sont laissés vides, les valeurs par défaut sont utilisées. Le bouton **Réinitialiser** rétablit le format par défaut.
 
 ### Variables
 
@@ -63,18 +58,18 @@ Il est aussi possible d'associer des fonctions spécifiques à ces variables, en
 
 Ces options sont appliquées dans l'ordre avec lequel elles sont écrites. Par exemple, `{{name:short:upper}}` donnera les initiales en majuscules.
 
-Ces variables ne sont utilisables que dans les champs de format correspondants, et non dans le champ `final`.
+Ces variables ne sont utilisables que dans les champs de format correspondants, et non dans le format final.
 
 #### Résultats (`{{results}}`)
 
-La variable `{{results}}` est en réalité une liste qui est join par la variable `jointure_résultats`. Cette variable **ne peut** être composée que de :
+La variable `{{results}}` est en réalité une liste qui est jointe par le séparateur de résultats. Cette variable **ne peut** être composée que de :
 - `{{dice}}`
 - `{{info}}`
 - `{{original_dice}}`
 
 #### Final
 
-La variable `final` ne peut contenir que les variables `{{results}}`, `{{link}}`, `{{name}}` et `{{character}}`.
+Le format final ne peut contenir que les variables `{{results}}`, `{{link}}`, `{{name}}` et `{{character}}`.
 
 ![Schéma des variables](../assets/variable_diagram.png)
 
@@ -91,24 +86,3 @@ Par défaut, le format est défini comme suit :
 - Personnage : `{{character}}`
 
 Ce qui donne : ``[[__Force__ :  Échec critique - `[29] ⩾ 10`]](<https://discord.com/channels/guildId/channelId/messageId>)``
-
-## Affichage
-
-:::usage
-**`/admin créer_lien afficher`**
-:::
-
-Permet d'afficher la liste des formats de lien actuels pour le serveur, ainsi qu'un exemple basé sur le format suivant :
-```
-__**Personnage**__ (<@000000000000000000>)  (\`>= 11\`):
-[__Nom__]
-  **Échec critique** — \`1d100\` ⟶ \`[29]\` = \`[29] ⩾ 10\`
-```
-
-## Reset
-
-:::usage
-**`/admin créer_lien reset`**
-:::
-
-Supprime le format personnalisé actuel et rétablit les valeurs par défaut.

@@ -1,16 +1,18 @@
 ---
-title: Par utilisateur
+title: Paramètres personnels
+sidebar_position: 1
 ---
-La commande `/settings` permet de configurer des paramètres pour soi-même, en tant qu'utilisateur (non-administrateur).
+Chaque joueur (administrateur ou non) peut régler ses propres paramètres dans l'onglet **Personnel** d'un serveur sur le [dashboard](../index.md).
 
-Il est possible de configurer : 
-- [Des snippets](./snippets.md) : Des dés réutilisables non liés à une fiche de personnage ni à un modèle.
-- [Le lien créé par le menu contextuel](../context_menu.md)
-- [Des attributs](./attributes.md) : Un sous-système de statistiques utilisable comme un raccourci dans les formules des jets et résolues automatiquement au moment de l'exécution. 
-- [Une formule personnalisée](../custom_formula.md): Une formule Mathjs réutilisable qui permet de remplacer automatiquement un dé par cette formule.
-- [Le préfixe de modification des commentaires](./comment_prefix.md) : Le préfixe à utiliser pour modifier le commentaire d'un jet en répondant à son résultat.
+![Onglet Personnel](../../assets/v6/dashboard-personnel.png)
 
+Il est possible de configurer :
+- [Une formule personnalisée](../custom_formula.md) : une formule Mathjs qui transforme automatiquement vos jets. Celle du serveur est prioritaire.
+- [Le préfixe de modification des commentaires](./comment_prefix.md) : le préfixe à utiliser pour modifier le commentaire d'un jet en répondant à son résultat.
+- [Des snippets](./snippets.md) : des dés réutilisables, non liés à une fiche de personnage ni à un modèle.
+- [Des attributs](./attributes.md) : des valeurs utilisables comme des statistiques dans vos jets, résolues au moment du lancer.
+- [Le lien créé par le menu contextuel](../context_menu.md).
 
-Vous pouvez les gérer sur le Dashboard.
+Les paramètres sont enregistrés **par serveur et par joueur** : chaque joueur peut avoir des paramètres différents sur chaque serveur.
 
-Les paramètres sont instanciés par serveurs et par utilisateurs, ce qui signifie que chaque utilisateur peut avoir ses propres paramètres sur chaque serveur.
+Pour définir des valeurs par défaut valables partout, ou des paramètres pour les jets faits en dehors des serveurs (messages privés, bot ajouté à votre compte), utilisez la page [Mon compte](./account.md).
