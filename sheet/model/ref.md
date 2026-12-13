@@ -12,7 +12,7 @@ Les commandes `/modèle enregistrer`, `/modèle modifier` et `/modèle supprimer
 
 ## Créer le modèle
 
-![Aucun modèle](/assets/v6/modele-vide.png)
+![Aucun modèle](../../assets/v6/modele-vide.png)
 
 Sans modèle, l'onglet propose le bouton **Créer un modèle**. Une fenêtre s'ouvre, avec plusieurs onglets :
 

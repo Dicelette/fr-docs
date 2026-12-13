@@ -9,7 +9,7 @@ Le karma se consulte dans le groupe **Karma** du [dashboard](./index.md), ou ave
 
 ## Classement
 
-![Classement](/assets/v6/karma-classement.png)
+![Classement](../assets/v6/karma-classement.png)
 
 - **Statistiques du serveur** : nombre total de jets et de joueurs, puis le total et la moyenne par joueur des succès, échecs, succès critiques et échecs critiques.
 - **Classement** des joueurs :
@@ -20,7 +20,7 @@ Le karma se consulte dans le groupe **Karma** du [dashboard](./index.md), ou ave
 
 ## Bilan
 
-![Bilan](/assets/v6/karma-bilan.png)
+![Bilan](../assets/v6/karma-bilan.png)
 
 Votre propre karma sur le serveur : nombre de jets, succès, échecs et critiques, avec leur pourcentage, ainsi que vos séries en cours et vos records.
 
@@ -38,7 +38,7 @@ Cette action est irréversible.
 
 Le bouton de partage (<kbd>⤴</kbd>) du classement, d'un joueur ou du bilan copie un lien public. Les pages publiques (`/karma/<serveur>/leaderboard` et `/karma/<serveur>/<joueur>`) se consultent sans connexion, et peuvent être partagées sur Discord avec un aperçu.
 
-![Page publique du karma](/assets/v6/karma-public.png)
+![Page publique du karma](../assets/v6/karma-public.png)
 
 ## Ce qui est compté
 

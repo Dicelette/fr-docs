@@ -7,7 +7,7 @@ La page **Mon compte** du [dashboard](https://dashboard.dicelette.app/account) (
 
 ## Affichage des jets
 
-![Mon compte](/assets/v6/compte-affichage.png)
+![Mon compte](../../assets/v6/compte-affichage.png)
 
 Votre propre [affichage des jets](../display.md) (mode simple ou modèle avancé, mots du verdict, symboles des dés…).
 

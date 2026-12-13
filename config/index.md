@@ -58,7 +58,7 @@ Les modifications ne sont appliquées qu'au clic sur **Sauvegarder**, dans la ba
 
 ## Onglet Serveur
 
-![Onglet Serveur](/assets/v6/dashboard-serveur.png)
+![Onglet Serveur](../assets/v6/dashboard-serveur.png)
 
 ### Restriction d'accès au dashboard
 

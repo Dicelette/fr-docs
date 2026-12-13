@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 Chaque joueur (administrateur ou non) peut régler ses propres paramètres dans l'onglet **Personnel** d'un serveur sur le [dashboard](../index.md).
 
-![Onglet Personnel](/assets/v6/dashboard-personnel.png)
+![Onglet Personnel](../../assets/v6/dashboard-personnel.png)
 
 Il est possible de configurer :
 - [Une formule personnalisée](../custom_formula.md) : une formule Mathjs qui transforme automatiquement vos jets. Celle du serveur est prioritaire.

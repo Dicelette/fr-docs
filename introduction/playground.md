@@ -5,7 +5,7 @@ sidebar_position: 7
 
 Le **bac à sable** ([playground.dicelette.app](https://playground.dicelette.app)) permet de lancer n'importe quel dé et de voir exactement comment le bot afficherait le résultat sur Discord, sans connexion ni serveur. C'est l'endroit idéal pour tester une notation, un critique personnalisé ou un [modèle d'affichage](../config/display.md) avant de l'utiliser.
 
-![Bac à sable](/assets/v6/playground.png)
+![Bac à sable](../assets/v6/playground.png)
 
 ## Lancer un dé
 
@@ -37,7 +37,7 @@ Les sections suivantes s'ouvrent dans une sous-page (le bouton **Retour à la co
 - **Symboles des dés** : les [symboles](../config/display.md#symboles-des-dés) de chaque effet.
 - **Liens et logs** : horodatage, lien vers le contexte et lien vers la sauvegarde du dé.
 
-![Sous-page Affichage](/assets/v6/sous-page-affichage.png)
+![Sous-page Affichage](../assets/v6/sous-page-affichage.png)
 
 :::note
 La configuration du bac à sable n'est pas enregistrée : elle est perdue en quittant la page. Pour l'appliquer à un serveur, reportez les mêmes réglages dans le [dashboard](../config/index.md).
@@ -47,4 +47,4 @@ La configuration du bac à sable n'est pas enregistrée : elle est perdue en qui
 
 Sur un petit écran, la configuration est cachée : le bouton flottant **Configuration**, en bas à droite, ouvre le panneau sur le côté.
 
-![Bouton Configuration sur mobile](/assets/v6/bouton-config-mobile.png)
+![Bouton Configuration sur mobile](../assets/v6/bouton-config-mobile.png)

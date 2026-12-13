@@ -17,7 +17,7 @@ L'affichage est celui du serveur pour tout le monde : il n'existe pas d'affichag
 
 ## Mode simple
 
-![Mode simple](/assets/v6/affichage-simple.png)
+![Mode simple](../assets/v6/affichage-simple.png)
 
 ### En-tête du jet
 
@@ -60,7 +60,7 @@ Le [karma](./karma.md) reconnaît vos mots personnalisés : les succès et éche
 
 Le détail des dés signale l'effet des modificateurs par un symbole collé au dé : `[6!, 3]` pour une explosion, `[20▲]` pour un succès critique, etc.
 
-![Symboles des dés](/assets/v6/symboles-des.png)
+![Symboles des dés](../assets/v6/symboles-des.png)
 
 Chaque symbole peut être remplacé par le texte ou l'emoji de votre choix. Laisser un champ vide garde le symbole par défaut, et l'icône 👁 le **masque** complètement. Le nombre entre parenthèses indique combien de symboles sont modifiés.
 
@@ -89,7 +89,7 @@ Les dés écartés (`kh`, `dl`…) sont toujours barrés : le symbole ne fait qu
 
 ## Mode avancé (modèle)
 
-![Mode avancé](/assets/v6/affichage-avance.png)
+![Mode avancé](../assets/v6/affichage-avance.png)
 
 Le mode avancé remplace les options d'en-tête et de ligne par **un seul modèle**, qui décrit tout le message. Les valeurs sont **brutes** : c'est à vous d'écrire le markdown autour (`**gras**`, `*italique*`, `` `code` ``, `> citation`, `-# petit texte`…).
 
@@ -107,7 +107,7 @@ Le modèle par défaut :
 
 Le bouton **?** du champ ouvre la liste des variables.
 
-![Aide des variables](/assets/v6/aide-variables.png)
+![Aide des variables](../assets/v6/aide-variables.png)
 
 **Message** (une seule fois) :
 
