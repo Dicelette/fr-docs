@@ -4,26 +4,27 @@ sidebar_position: 3
 ---
 
 :::info
-Le comportement du bot peut être modifié en passant par les menus de [configuration](../config/index.md). Le comportement par défaut est décrit ci-dessous.
+Le comportement de Dicelette peut être modifié en passant par les menus de [configuration](../config/index.md). 
+Par défaut, l'envoi du résultat dans des fils est désactivé.
 :::
 
-Le fonctionnement de ce bot repose sur l'utilisation de fils de discussion. Lors de son premier lancement, il recherchera un fil préfixé par `🎲` :
+Le fonctionnement de Dicelette peut reposer sur l'utilisation de fils de discussion. Si le paramètre est activé, le bot recherchera un fil préfixé par `🎲` :
 
-- Si aucun fil n'est trouvé, le bot en créera un nouveau et y dirigera tous les logs à venir.
-- En revanche, s'il existe déjà un fil, le bot sélectionnera le plus récent et y enverra les logs.
+- Si aucun fil n'est trouvé, Dicelette en créera un nouveau et y dirigera tous les logs à venir.
+- En revanche, s'il existe déjà un fil, Dicelette sélectionnera le plus récent et y enverra les logs.
 
 :::note Remarque
-En cas de découverte de plusieurs fils, le bot utilisera le plus récent et archivera les autres.
+En cas de découverte de plusieurs fils, Dicelette utilisera le plus récent et archivera les autres.
 :::
 
-Les commandes peuvent également être exécutées dans un fil existant. Dans ce cas, le bot y enverra simplement le résultat, accessible ensuite dans les canaux dont le nom commence par `🎲`.
+Les commandes peuvent également être exécutées dans un fil existant. Dans ce cas, Dicelette y enverra simplement le résultat, accessible ensuite dans les canaux dont le nom commence par `🎲`.
 
 Il est également possible de créer un nouveau fil en utilisant la commande [créer une nouvelle scène](../usage/index.md#créer-une-nouvelle-scène).
 
 :::tip Astuce
 Le bot fonctionne également dans les forums, mais avec quelques différences :
 - Plusieurs logs peuvent coexister simultanément (sauf s'ils portent exactement le même nom).
-- Les logs seront automatiquement nommés `🎲 [nom du sujet]`, avec l'ajout automatique du tag `🪡 Dice Roll` (créé s'il n'existe pas).
+- Les logs seront automatiquement nommés `🎲 [nom du sujet]`, avec l'ajout automatique du tag `🪡 Dicelette` (créé s'il n'existe pas).
 - Dans ce cas, il s'agit donc d'un message qui sera créé à la place d'un fil.
 :::
 
@@ -31,9 +32,8 @@ Il est aussi possible, depuis l'onglet **Jets** du [dashboard](../config/threads
 
 # Canaux
 
-Le bot enverra **aussi** le résultat dans le channel dans lequel la commande a été initialement envoyée. Ce message :
-
-- Sera supprimé après 3 minutes (configurable sur le [dashboard](../config/threads.md#fils-et-canal-de-résultats)).
+Dicelette enverra **aussi** le résultat dans le channel dans lequel la commande a été initialement envoyée. Ce message :
+- Sera supprimé après trois minutes (configurable sur le [dashboard](../config/threads.md#fils-et-canal-de-résultats)).
 - Peut contenir un lien vers le message dans le log.
 
 # Utilisation
