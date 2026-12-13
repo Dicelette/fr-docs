@@ -7,6 +7,7 @@ La section **Auto-inscription** de l'onglet **Modèle** du dashboard permet aux 
 
 - **Autoriser l'auto-inscription** : active l'option.
 - **Validation des fiches par un modérateur** : la fiche d'un joueur n'est créée qu'après validation par un modérateur (permission « Gérer les rôles »).
+  - **Channel des demandes de validation** : salon où les demandes sont envoyées, avec une mention des rôles modérateurs. Sans ce salon, elles partent dans le salon de logs, puis dans le salon des alertes de sécurité du serveur, et en dernier recours en MP au propriétaire du serveur.
 - **Interdire le choix du salon de la fiche** : les joueurs ne peuvent pas choisir le salon où leur fiche est envoyée.
 
 Les modérateurs peuvent toujours enregistrer des personnages pour les autres, les envoyer dans différents salons et enregistrer des personnages privés.
