@@ -6,7 +6,8 @@ sidebar_position: 9
 La section **Auto-inscription** de l'onglet **Modèle** du dashboard permet aux joueurs ayant accès au message du modèle d'enregistrer leurs **propres** personnages **publics**. Les personnages privés ne peuvent pas être enregistrés par les joueurs.
 
 - **Autoriser l'auto-inscription** : active l'option.
-- **Channel de modération** (optionnel) : salon utilisé pour modérer les inscriptions des joueurs.
+- **Validation des fiches par un modérateur** : la fiche d'un joueur n'est créée qu'après validation par un modérateur (permission « Gérer les rôles »).
+- **Interdire le choix du salon de la fiche** : les joueurs ne peuvent pas choisir le salon où leur fiche est envoyée.
 
 Les modérateurs peuvent toujours enregistrer des personnages pour les autres, les envoyer dans différents salons et enregistrer des personnages privés.
 
